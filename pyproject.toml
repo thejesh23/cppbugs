@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cppbugs"
+version = "0.1.0"
+description = "Find likely bugs in C and C++ code: wrong conditions, buffer overflows, lock and container misuse."
+readme = "README.md"
+license = "BSD-3-Clause"
+requires-python = ">=3.9"
+authors = [{ name = "Thejesh" }]
+keywords = ["c++", "c", "static-analysis", "bugs", "linter", "sarif"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: C",
+  "Programming Language :: C++",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = ["cpplint==2.0.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+cppbugs = "cppbugs.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/thejesh23/cppbugs"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cppbugs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
